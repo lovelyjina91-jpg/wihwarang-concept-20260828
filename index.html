@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>화랑이의 be동사 개념 확인 🌿</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; word-break: keep-all; overflow-wrap: break-word; }
+  body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #f0f4f4; color: #2B3A3D; min-height: 100vh; display: flex; justify-content: center; padding: 20px 14px; }
+  .wrap { width: 100%; max-width: 560px; }
+  .card { background: #fff; border-radius: 16px; padding: 26px 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 14px; }
+  h1 { font-size: 1.25rem; color: #2F7C83; margin-bottom: 6px; line-height: 1.5; }
+  .sub { font-size: 0.9rem; color: #6B7B7E; margin-bottom: 18px; line-height: 1.8; }
+  .logo { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .logo .mark { width: 30px; height: 30px; border-radius: 9px; background: #2F7C83; color: #fff; font-size: 1rem; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+  .logo .name { font-size: 0.85rem; font-weight: bold; color: #235E64; letter-spacing: -0.2px; }
+  input[type=text] { width: 100%; padding: 13px; font-size: 1.05rem; border: 1.5px solid #DBE4E5; border-radius: 10px; }
+  .lbl { display: block; font-size: 0.85rem; font-weight: bold; color: #235E64; margin-bottom: 7px; }
+  .btn { display: block; width: 100%; margin-top: 14px; padding: 14px; font-size: 1.05rem; font-weight: bold; color: #fff; background: #2F7C83; border: none; border-radius: 10px; cursor: pointer; text-align: left; line-height: 1.5; }
+  .btn:disabled { background: #b8c4c2; cursor: default; }
+  .btn.sub-btn { background: #8fa5a1; }
+  .btn.center { text-align: center; }
+  .btn.done { background: #cfe0dc; color: #4d6a64; }
+  .btn .cnt { display: inline-block; font-size: 0.82rem; font-weight: normal; opacity: 0.9; margin-left: 4px; }
+  .progress { font-size: 0.85rem; color: #6B7B7E; margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .srctag { display: inline-block; font-size: 0.75rem; color: #235E64; background: #E6F1F1; border-radius: 6px; padding: 3px 9px; margin-bottom: 12px; }
+  .bar { height: 6px; background: #e3ecea; border-radius: 3px; margin-bottom: 14px; overflow: hidden; }
+  .bar > div { height: 100%; background: #2F7C83; border-radius: 3px; width: 0; transition: width .25s; }
+  .qtext { font-size: 1.06rem; line-height: 1.9; margin-bottom: 16px; }
+  .choice { display: block; width: 100%; text-align: left; padding: 13px 14px; margin-bottom: 9px; font-size: 1.02rem; background: #f6f9f8; border: 1.5px solid #DBE4E5; border-radius: 10px; cursor: pointer; line-height: 1.5; }
+  .choice:active { background: #E6F1F1; }
+  .num { color: #2F7C83; font-weight: bold; margin-right: 7px; }
+  .keyhint { font-size: 0.78rem; color: #9aa8a5; text-align: center; margin-top: 10px; }
+  .score-big { font-size: 2rem; font-weight: bold; color: #2F7C83; text-align: center; margin: 10px 0; }
+  .exp { background: #f6f9f8; border-left: 4px solid #2F7C83; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.93rem; line-height: 1.85; }
+  .exp.wrong { border-left-color: #c0392b; background: #fdf5f4; }
+  .exp b { color: #235E64; }
+  .exp.wrong .exp-head b { color: #c0392b; }
+  .exp .ans-line { display: block; font-size: 0.85rem; color: #8a6b66; margin: 4px 0 6px; }
+  .exp .ex { display: block; background: #fffdf6; border-left: 3px solid #e5cf8a; border-radius: 6px; padding: 9px 11px; margin: 9px 0; }
+  .footer { text-align: center; font-size: 0.8rem; color: #9aa8a5; padding: 8px 0 24px; line-height: 1.7; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 시작 화면 (이름 + 영역 선택) -->
+  <div class="card" id="start-card">
+    <div class="logo"><div class="mark">영</div><div class="name">영핏 지나티처</div></div>
+    <h1>화랑이의 be동사 개념 확인 🌿</h1>
+    <p class="sub">첫 수업 반가워요! 오늘 배운 <b>be동사</b>가 잘 들어갔는지 가볍게 확인해 볼게요 😊<br>
+    <b>(1)</b> be동사가 있는 문장 (am · are · is · was · were)<br>
+    <b>(2)</b> be동사가 있는 부정문 (~이 아니다)<br>
+    <b>(3)</b> be동사가 있는 의문문 (~이니? · 대답하기)<br>
+    <b>전체 20문항 (3영역)</b> · 한 영역은 6~7문제라 금방 끝나요.<br>
+    답을 고르면 자동으로 다음 문제로 넘어가고, <b>해설은 영역이 끝난 뒤 한꺼번에</b> 보여 줄게요.<br>
+    푼 기록은 저장되니 중간에 꺼져도 이어서 할 수 있어요.<br>
+    한 영역이 끝나면 결과를 복사해서 지나티처에게 카톡으로 보내주세요!</p>
+    <label class="lbl" for="name-input">이름</label>
+    <input type="text" id="name-input" placeholder="이름을 입력하세요" maxlength="20" autocomplete="off">
+    <p class="sub" id="sec-pick-hint" style="margin:18px 0 -4px">👇 시작할 영역을 골라 주세요 (1영역부터 순서대로 푸는 걸 추천해요)</p>
+    <button class="btn sec-start" id="start-s1" data-sec="0" disabled>1영역 시작 · be동사가 있는 문장 <span class="cnt">8문항</span></button>
+    <button class="btn sec-start sub-btn" id="start-s2" data-sec="1" disabled>2영역 시작 · be동사가 있는 부정문 <span class="cnt">6문항</span></button>
+    <button class="btn sec-start sub-btn" id="start-s3" data-sec="2" disabled>3영역 시작 · be동사가 있는 의문문 <span class="cnt">6문항</span></button>
+    <p class="keyhint" id="sec-done-note" style="margin-top:12px"></p>
+  </div>
+
+  <!-- 이어하기 화면 -->
+  <div class="card hidden" id="resume-card">
+    <div class="logo"><div class="mark">영</div><div class="name">영핏 지나티처</div></div>
+    <h1>이어서 풀 수 있어요! 🔄</h1>
+    <p class="sub" id="resume-info"></p>
+    <button class="btn center" id="resume-btn">이어서 하기</button>
+    <button class="btn sub-btn center" id="restart-btn">처음부터 다시 하기</button>
+  </div>
+
+  <!-- 문제 화면 -->
+  <div class="card hidden" id="quiz-card">
+    <div class="progress"><span id="prog-num"></span><span id="prog-pct"></span></div>
+    <div class="bar"><div id="bar-fill"></div></div>
+    <span class="srctag" id="srctag"></span>
+    <div class="qtext" id="qtext"></div>
+    <div id="choices"></div>
+    <p class="keyhint" id="keyhint">숫자키 1~4로도 선택할 수 있어요</p>
+  </div>
+
+  <!-- 영역별 결과 화면 -->
+  <div class="card hidden" id="sec-result-card">
+    <div class="logo"><div class="mark">영</div><div class="name">영핏 지나티처</div></div>
+    <h1 id="sec-result-title"></h1>
+    <div class="score-big" id="sec-score"></div>
+    <p class="sub" id="sec-wrong" style="text-align:center"></p>
+    <button class="btn center" id="sec-copy-btn"></button>
+    <button class="btn center" id="next-sec-btn" style="background:#38699e"></button>
+    <button class="btn sub-btn center" id="pick-sec-btn">← 영역 선택으로</button>
+    <div id="total-block" class="hidden" style="margin-top:22px; border-top:2px dashed #DBE4E5; padding-top:18px">
+      <p class="sub" style="text-align:center; margin-bottom:4px">🏆 전체 최종 결과</p>
+      <div class="score-big" id="total-score"></div>
+      <p class="sub" id="total-detail" style="text-align:center"></p>
+      <button class="btn center" id="total-copy-btn">전체 결과 한 번에 복사 (카톡용)</button>
+    </div>
+    <div style="margin-top:20px">
+      <p class="sub" style="margin-bottom:10px">📝 이 영역 해설 — 틀린 문제 위주로 꼭 읽어보세요!</p>
+      <div id="sec-explanations"></div>
+    </div>
+  </div>
+
+  <div class="footer">영핏 지나티처 · 첫걸음부터 탄탄하게! 화랑이 화이팅 🌿</div>
+</div>
+
+<script>
+"use strict";
+
+/* ══════ 결과 자동 전송 (영핏 공통, 학생 화면엔 표시 안 함) ══════ */
+var ENGFIT_SUBMIT_URL = "https://script.google.com/macros/s/AKfycbz5IC3cEtaBGW10qZhrjwtjdtGugmcmYb4ZTHS4k-1LOqTRYzW-LfoAPyFB_ShjAqNp/exec";
+async function engfitSubmit(r) {
+  var body = JSON.stringify(r);
+  try {
+    var res = await fetch(ENGFIT_SUBMIT_URL, { method: "POST", body: body });
+    var j = await res.json();
+    return j.ok === true;
+  } catch (e) {
+    try {
+      await fetch(ENGFIT_SUBMIT_URL, { method: "POST", mode: "no-cors", body: body });
+      return true;
+    } catch (e2) { return false; }
+  }
+}
+
+var T1 = "be동사가 있는 문장";
+var T2 = "be동사가 있는 부정문";
+var T3 = "be동사가 있는 의문문";
+
+var ALL = [
+/* ═══════════ 1영역 · be동사가 있는 문장 (1~8) ═══════════ */
+{"src":T1 + " · 현재형 고르기","q":"( ) 안에 알맞은 말을 고르세요.<br><b>My sister ( ) a nurse.</b><br><span style='font-size:0.9em;color:#789'>(나의 누나는 간호사이다.)</span>","choices":["is","am","are","be"],"answer":"is","exp":"정답은 <b>is</b>! 👩‍⚕️<br>· be동사는 <b>주인공(주어)이 누구냐</b>에 따라 모양이 정해져요.<br>· my sister = <b>그녀(she)</b> 한 명 → <b>is</b> ✅<br>· <s>am</s> ✗ — am은 <b>I(나)</b> 하나에만 쓰는 특별한 모양이에요.<br>· <s>are</s> ✗ — are는 you(너·너희)와 여러 명일 때 써요.<br>· <s>be</s> ✗ — be는 원래 모양일 뿐, 문장에 그대로 넣지는 않아요.<br>💡 <b>be동사 짝꿍표</b> 📋<span class='ex'>I → <b>am</b><br>you / we / they / 여럿 → <b>are</b><br>he / she / it / 한 명·한 개 → <b>is</b></span>"},
+{"src":T1 + " · 현재형 고르기","q":"( ) 안에 알맞은 말을 고르세요.<br><b>Tom and I ( ) in the same class.</b><br><span style='font-size:0.9em;color:#789'>(Tom과 나는 같은 반이다.)</span>","choices":["are","is","am","was"],"answer":"are","exp":"정답은 <b>are</b>! 👬<br>· <b>Tom and I</b> = Tom + 나 → 모두 <b>두 명</b>이에요. 여럿이면 <b>we(우리)</b>와 같은 편이니까 <b>are</b> ✅<br>· <s>is</s> ✗ — is는 한 명·한 개일 때만 써요. 두 명이니까 안 돼요.<br>· <s>am</s> ✗ — 문장에 I가 보인다고 무조건 am이 아니에요! <b>and로 묶이면 여럿</b>이 됩니다.<br>· <s>was</s> ✗ — was는 지나간 일을 말할 때 쓰는 모양이에요.<br>💡 <b>and가 보이면 여럿 → are</b>! 🎯<span class='ex'>Kate and Helen <b>are</b> here.<br>My dad and my mom <b>are</b> busy.</span>"},
+{"src":T1 + " · 과거형 고르기","q":"( ) 안에 알맞은 말을 고르세요.<br><b>I ( ) at the library yesterday.</b><br><span style='font-size:0.9em;color:#789'>(나는 어제 도서관에 있었다.)</span>","choices":["was","am","were","is"],"answer":"was","exp":"정답은 <b>was</b>! 📚<br>· 문장 끝에 <b>yesterday(어제)</b>가 있죠? <b>지나간 일</b>이라는 신호예요 → 과거형을 써야 해요.<br>· am의 과거형은 <b>was</b> ✅<br>· <s>am</s> ✗ — 지금 이야기가 아니라 어제 이야기예요.<br>· <s>were</s> ✗ — were는 you와 여럿일 때 쓰는 과거형이에요. I는 was!<br>· <s>is</s> ✗ — 현재형이고, I와 짝도 아니에요.<br>⭐ <b>과거형 짝꿍표</b> 📋<span class='ex'>am · is → <b>was</b><br>are → <b>were</b></span>💡 <b>yesterday · last week · ago</b> 이런 낱말이 보이면 무조건 과거형! 이건 시험에 정말 자주 나와요 ✨"},
+{"src":T1 + " · 과거형 고르기","q":"( ) 안에 알맞은 말을 고르세요.<br><b>We ( ) at the hospital an hour ago.</b><br><span style='font-size:0.9em;color:#789'>(우리는 한 시간 전에 병원에 있었다.)</span>","choices":["were","are","was","is"],"answer":"were","exp":"정답은 <b>were</b>! 🏥<br>· <b>an hour ago(한 시간 전에)</b> → 지나간 일이니까 과거형이에요.<br>· 주인공이 <b>we(우리)</b> → are의 과거형인 <b>were</b> ✅<br>· <s>are</s> ✗ — 지금이 아니라 한 시간 전 이야기예요.<br>· <s>was</s> ✗ — was는 I·he·she·it처럼 하나일 때 써요. we는 여럿!<br>· <s>is</s> ✗ — 현재형이고 we와 짝도 아니에요.<br>💡 <b>ago</b>는 '~ 전에'라는 뜻이라 언제나 과거예요 ⏰<span class='ex'>an hour <b>ago</b> 한 시간 전 · two days <b>ago</b> 이틀 전</span>"},
+{"src":T1 + " · there is / there are","q":"( ) 안에 알맞은 말을 고르세요.<br><b>There ( ) two sheep under the tree.</b><br><span style='font-size:0.9em;color:#789'>(나무 아래에 양 두 마리가 있다.)</span>","choices":["are","is","am","be"],"answer":"are","exp":"정답은 <b>are</b>! 🐑🐑<br>· <b>There is / There are</b>는 '~가 있다'라는 뜻이에요.<br>· 이때는 <b>there</b>가 아니라 <b>뒤에 오는 낱말</b>을 보고 정해요!<br>· two sheep = 양 <b>두 마리</b> → 여럿이니까 <b>are</b> ✅<br>· <s>is</s> ✗ — 한 마리일 때 쓰는 모양이에요.<br>· <s>am</s> ✗ — am은 I에만 쓰는 특별한 모양이에요.<br>⚠️ <b>sheep</b>은 함정이에요! 한 마리도 sheep, 여러 마리도 sheep이라 모양이 똑같아요. 그래서 앞의 <b>two</b>를 보고 판단해야 해요 👀<br>💡 There is/are에서 <b>there는 '거기에'라고 해석하지 않아요</b>. 그냥 '~가 있다'예요 😊"},
+{"src":T1 + " · there is / there are","q":"( ) 안에 알맞은 말을 고르세요.<br><b>There ( ) a bus stop over there.</b><br><span style='font-size:0.9em;color:#789'>(저쪽에 버스 정류장이 하나 있다.)</span>","choices":["is","are","were","am"],"answer":"is","exp":"정답은 <b>is</b>! 🚏<br>· There 뒤에 오는 낱말이 <b>a bus stop</b> — <b>a</b>가 붙어 있으니 <b>한 개</b>예요 → <b>is</b> ✅<br>· <s>are</s> ✗ — 여러 개일 때 써요. 여기는 정류장 하나예요.<br>· <s>were</s> ✗ — 지나간 일을 말하는 게 아니에요.<br>· <s>am</s> ✗ — am은 I에만 써요.<br>💡 <b>a</b>가 보이면 하나 → <b>is</b>, <b>two · many · some</b>이 보이면 여럿 → <b>are</b> 🎯<span class='ex'>There <b>is</b> <b>a</b> computer on the desk.<br>There <b>are</b> <b>many</b> books in the box.</span>"},
+{"src":T1 + " · 줄임말","q":"밑줄 친 부분을 줄임말로 바르게 바꾼 것은?<br><b><u>They are</u> at the restaurant.</b><br><span style='font-size:0.9em;color:#789'>(그들은 식당에 있다.)</span>","choices":["They're","Theyre","They's","Their"],"answer":"They're","exp":"정답은 <b>They're</b>! 🍽️<br>· 줄임말은 <b>빠진 글자 자리에 어퍼스트로피(')</b>를 찍어서 만들어요. They a<b>re</b> → a가 빠지고 그 자리에 ' → <b>They're</b> ✅<br>· <s>Theyre</s> ✗ — 어퍼스트로피(')를 빠뜨렸어요. 이걸 안 찍으면 틀린 답이 돼요!<br>· <s>They's</s> ✗ — 's는 is를 줄인 모양이에요. they와 짝은 are예요.<br>· <s>Their</s> ✗ — Their는 '그들의'라는 완전히 다른 뜻이에요. 소리가 비슷해서 자주 헷갈리니 조심! 👀<br>⭐ <b>줄임말 모음</b> 📋<span class='ex'>I am → <b>I'm</b> &nbsp;·&nbsp; You are → <b>You're</b><br>He is → <b>He's</b> &nbsp;·&nbsp; She is → <b>She's</b> &nbsp;·&nbsp; It is → <b>It's</b><br>We are → <b>We're</b> &nbsp;·&nbsp; They are → <b>They're</b></span>"},
+{"src":T1 + " · 바른 문장 찾기","q":"다음 중 <b>바른 문장</b>은?","choices":["Last year he was in Italy.","Last year he is in Italy.","Last year he were in Italy.","Last year he are in Italy."],"answer":"Last year he was in Italy.","exp":"정답은 <b>Last year he was in Italy.</b> 🇮🇹<br>(작년에 그는 이탈리아에 있었다.)<br>· <b>Last year(작년)</b> → 지나간 일이니까 <b>과거형</b>이 필요해요.<br>· 주인공 <b>he</b> = 한 명 → is의 과거형 <b>was</b> ✅<br>· <s>~ he is in Italy</s> ✗ — is는 현재형이라 '작년'과 맞지 않아요.<br>· <s>~ he were in Italy</s> ✗ — were는 you·we·they처럼 여럿일 때 써요. he는 was!<br>· <s>~ he are in Italy</s> ✗ — 현재형인 데다가 he와 짝도 아니에요.<br>💡 문장을 볼 때 <b>① 시간 낱말 먼저 → ② 주인공 확인</b> 순서로 보면 실수가 확 줄어요! 🎯<span class='ex'><b>Last year</b> he <b>was</b> in Italy, and <b>now</b> he <b>is</b> in Korea.<br>(작년엔 was, 지금은 is — 한 문장 안에서 바뀌기도 해요!)</span>"},
+/* ═══════════ 2영역 · be동사가 있는 부정문 (9~14) ═══════════ */
+{"src":T2 + " · not 자리","q":"( ) 안에 알맞은 말을 고르세요.<br><b>Mia ( ) in the kitchen. She is in her room.</b><br><span style='font-size:0.9em;color:#789'>(Mia는 부엌에 없다. 그녀는 자기 방에 있다.)</span>","choices":["isn't","aren't","doesn't","not is"],"answer":"isn't","exp":"정답은 <b>isn't</b>! 🍳<br>· '~이 아니다 / ~에 없다'라고 말할 때는 <b>be동사 바로 뒤에 not</b>을 붙여요.<br>· Mia = 한 명 → is → is not → 줄이면 <b>isn't</b> ✅<br>· <s>aren't</s> ✗ — aren't는 you·we·they처럼 여럿일 때 써요.<br>· <s>doesn't</s> ✗ — doesn't는 like·go 같은 <b>일반동사</b>와 짝이에요. be동사 문장에는 쓰지 않아요.<br>· <s>not is</s> ✗ — 순서가 거꾸로예요! <b>be동사 다음에 not</b>이 와요.<br>💡 만드는 순서를 그림처럼 기억해요 🎨<span class='ex'>She <b>is</b> happy. → She <b>is not</b> happy. → She <b>isn't</b> happy.</span>"},
+{"src":T2 + " · 과거 부정문","q":"( ) 안에 알맞은 말을 고르세요.<br><b>We ( ) tired this morning.</b><br><span style='font-size:0.9em;color:#789'>(우리는 오늘 아침에 피곤하지 않았다.)</span>","choices":["weren't","aren't","wasn't","didn't"],"answer":"weren't","exp":"정답은 <b>weren't</b>! 😴<br>· <b>this morning(오늘 아침)</b>은 이미 지나간 시간이에요 → 과거형!<br>· 주인공 <b>we</b> → are의 과거형 were → were not → 줄이면 <b>weren't</b> ✅<br>· <s>aren't</s> ✗ — 현재형이라 '오늘 아침'과 맞지 않아요.<br>· <s>wasn't</s> ✗ — wasn't는 I·he·she·it처럼 하나일 때 써요. we는 여럿!<br>· <s>didn't</s> ✗ — didn't는 일반동사와 짝이에요. be동사 문장에는 쓰지 않아요.<br>⭐ <b>과거 부정 줄임말</b> 📋<span class='ex'>was not → <b>wasn't</b><br>were not → <b>weren't</b></span>"},
+{"src":T2 + " · I am not","q":"( ) 안에 알맞은 말을 고르세요.<br><b>I ( ) an actor. I'm a director.</b><br><span style='font-size:0.9em;color:#789'>(나는 배우가 아니다. 나는 감독이다.)</span>","choices":["am not","amn't","isn't","not am"],"answer":"am not","exp":"정답은 <b>am not</b>! 🎬<br>· 주인공이 <b>I</b>니까 be동사는 am → 그 뒤에 not을 붙여 <b>am not</b> ✅<br>· <s>amn't</s> ✗ — 이런 낱말은 <b>영어에 없어요!</b> am not은 <b>am 쪽으로는 줄일 수 없는</b> 특별한 경우예요. 대신 <b>I'm not</b>처럼 앞쪽을 줄여요.<br>· <s>isn't</s> ✗ — isn't는 he·she·it과 짝이에요.<br>· <s>not am</s> ✗ — 순서가 거꾸로예요.<br>💡 <b>I am not</b>은 두 가지로 말할 수 있어요 ✨<span class='ex'><b>I'm not</b> an actor. ○ (가장 많이 써요)<br><s>I amn't</s> an actor. ✗ (이런 말은 없어요!)</span>"},
+{"src":T2 + " · 우리말 → 영어","q":"우리말과 뜻이 같도록 ( ) 안에 알맞은 말을 고르세요.<br><b>그녀의 머리는 길지 않다.<br>Her hair ( ) long.</b>","choices":["is not","are not","were not","do not"],"answer":"is not","exp":"정답은 <b>is not</b>! 💇<br>· 주인공은 <b>Her hair(그녀의 머리)</b> — 사람이 아니라 <b>it</b>과 같은 편, 한 개예요 → <b>is</b><br>· '길지 않다'니까 뒤에 not을 붙여 <b>is not</b> ✅<br>· <s>are not</s> ✗ — hair는 하나로 보는 낱말이에요.<br>· <s>were not</s> ✗ — 지나간 일이 아니라 지금 이야기예요.<br>· <s>do not</s> ✗ — long(긴)은 상태를 나타내는 말이라 be동사와 짝이에요. do not은 일반동사와 짝이에요.<br>⚠️ 주인공을 찾을 때 <b>Her(그녀의)</b>에 속지 마세요! 진짜 주인공은 <b>hair</b>예요 👀<span class='ex'><b>My dog</b> is cute. (주인공 = dog)<br><b>Her hair</b> is not long. (주인공 = hair)</span>"},
+{"src":T2 + " · 과거 부정문","q":"우리말과 뜻이 같도록 ( ) 안에 알맞은 말을 고르세요.<br><b>그는 축구선수가 아니었다.<br>He ( ) a soccer player.</b>","choices":["was not","is not","were not","did not"],"answer":"was not","exp":"정답은 <b>was not</b>! ⚽<br>· 우리말 끝을 잘 보세요. '아니<b>었</b>다' → <b>지나간 일</b>이에요!<br>· 주인공 he → is의 과거형 was → <b>was not</b> ✅<br>· <s>is not</s> ✗ — 이건 '아니<b>다</b>'(지금)라는 뜻이 돼요. 우리말은 '아니었다'니까 과거예요.<br>· <s>were not</s> ✗ — were는 여럿일 때 써요. he는 한 명이라 was!<br>· <s>did not</s> ✗ — did not은 일반동사와 짝이에요.<br>⚠️ 이 부분은 정말 많은 친구들이 놓쳐요. <b>우리말의 마지막 글자</b>를 꼭 확인하세요! 🎯<span class='ex'>아니<b>다</b> → is not (지금)<br>아니<b>었</b>다 → was not (지난 일)<br>있<b>다</b> → is &nbsp;/&nbsp; 있<b>었</b>다 → was</span>"},
+{"src":T2 + " · 여럿 주어 과거","q":"우리말과 뜻이 같도록 ( ) 안에 알맞은 말을 고르세요.<br><b>김 선생님과 이 선생님은 나의 선생님이 아니었다.<br>Mr. Kim and Mr. Lee ( ) my teachers.</b>","choices":["were not","was not","are not","is not"],"answer":"were not","exp":"정답은 <b>were not</b>! 👨‍🏫👨‍🏫<br>· 두 가지를 순서대로 확인해요.<br>&nbsp;&nbsp;<b>①</b> '아니<b>었</b>다' → 지나간 일 → 과거형<br>&nbsp;&nbsp;<b>②</b> Mr. Kim <b>and</b> Mr. Lee → 두 분 → 여럿<br>· 과거 + 여럿 → <b>were not</b> ✅<br>· <s>was not</s> ✗ — 과거형은 맞지만 was는 한 명일 때 써요. 두 분이니까 were!<br>· <s>are not</s> ✗ — 여럿은 맞지만 현재형이에요.<br>· <s>is not</s> ✗ — 한 명 + 현재형이라 둘 다 맞지 않아요.<br>💡 <b>시제 먼저, 그다음 인원수</b> — 이 순서로 확인하는 습관을 들이면 실수가 거의 없어져요 ✨"},
+/* ═══════════ 3영역 · be동사가 있는 의문문 (15~20) ═══════════ */
+{"src":T3 + " · 과거 의문문","q":"우리말과 뜻이 같도록 ( ) 안에 알맞은 말을 고르세요.<br><b>그녀는 어제 또 늦었니?<br>( ) she late again yesterday?</b>","choices":["Was","Is","Were","Does"],"answer":"Was","exp":"정답은 <b>Was</b>! ⏰<br>· 물어보는 문장은 <b>be동사를 주어 앞으로</b> 보내면 만들어져요.<br>· 그런데 그 전에 <b>시제</b>부터 확인! 문장 끝에 <b>yesterday(어제)</b>가 있죠? → 과거형이에요.<br>· 주인공 she = 한 명 → is의 과거형 <b>Was</b> ✅<br>· <s>Is</s> ✗ — '늦<b>었</b>니?' + yesterday라서 지금 이야기가 아니에요.<br>· <s>Were</s> ✗ — 과거형은 맞지만 were는 여럿일 때 써요. she는 한 명!<br>· <s>Does</s> ✗ — late(늦은)는 상태를 나타내는 말이라 be동사와 짝이에요.<br>💡 의문문 만드는 법 ✍️<span class='ex'>She <b>was</b> late. &nbsp;→&nbsp; <b>Was</b> she late?<br>(be동사를 맨 앞으로 옮기고 물음표만 붙이면 끝!)</span>"},
+{"src":T3 + " · 과거 의문문","q":"우리말과 뜻이 같도록 ( ) 안에 알맞은 말을 고르세요.<br><b>너는 어젯밤에 Eric과 함께 있었니?<br>( ) you with Eric last night?</b>","choices":["Were","Are","Was","Do"],"answer":"Were","exp":"정답은 <b>Were</b>! 🌙<br>· <b>last night(어젯밤)</b> → 지나간 일이니까 과거형!<br>· 주인공 <b>you</b> → are의 과거형 <b>Were</b> ✅<br>· <s>Are</s> ✗ — 지금 함께 있냐고 묻는 게 아니라 어젯밤 이야기예요.<br>· <s>Was</s> ✗ — 과거형은 맞지만 you와 짝은 언제나 were예요.<br>· <s>Do</s> ✗ — with Eric은 '~와 함께'라는 상태라서 be동사와 짝이에요.<br>💡 <b>you는 한 명이어도 언제나 are · were</b>예요! 이건 예외 없는 규칙이라 외워 두면 편해요 🎯<span class='ex'><b>Are</b> you ready? &nbsp;/&nbsp; <b>Were</b> you happy?</span>"},
+{"src":T3 + " · 대답하기","q":"대화의 ( ) 안에 알맞은 말을 고르세요.<br><b>A: Are you from Spain?<br>B: No, ( ).</b><br><span style='font-size:0.9em;color:#789'>(A: 너는 스페인에서 왔니? B: 아니, 그렇지 않아.)</span>","choices":["I'm not","you aren't","I amn't","I don't"],"answer":"I'm not","exp":"정답은 <b>I'm not</b>! 🇪🇸<br>· <b>Are you ~?</b>라고 물으면 대답하는 사람은 자기 이야기를 하는 거니까 <b>I</b>로 답해요.<br>· I + am + not → 줄여서 <b>I'm not</b> ✅<br>· <s>you aren't</s> ✗ — 나에게 물었으니 나(I)로 답해야 해요. you로 답하면 상대방 이야기가 돼요.<br>· <s>I amn't</s> ✗ — amn't라는 낱말은 영어에 없어요!<br>· <s>I don't</s> ✗ — Are로 물었으면 be동사로 답해요. don't는 일반동사와 짝이에요.<br>💡 <b>you로 물으면 I로 대답</b> — 이게 대화의 기본 규칙이에요 🔁<span class='ex'><b>Are you</b> free? → Yes, <b>I am</b>. / No, <b>I'm not</b>.</span>"},
+{"src":T3 + " · 대답하기","q":"대화의 ( ) 안에 알맞은 말을 고르세요.<br><b>A: Were they really angry?<br>B: No, ( ).</b><br><span style='font-size:0.9em;color:#789'>(A: 그들은 정말 화가 났었니? B: 아니, 그렇지 않았어.)</span>","choices":["they weren't","they aren't","they wasn't","they didn't"],"answer":"they weren't","exp":"정답은 <b>they weren't</b>! 😊<br>· 대답은 <b>물어본 말을 그대로 돌려주면</b> 돼요. <b>Were</b>로 물었으니 대답도 were로!<br>· 아니라고 답하니까 were + not → <b>weren't</b> ✅<br>· <s>they aren't</s> ✗ — 현재형이에요. Were로 물었으니 과거로 답해야 해요.<br>· <s>they wasn't</s> ✗ — they는 여럿이라 was가 아니라 were예요.<br>· <s>they didn't</s> ✗ — didn't는 일반동사와 짝이에요.<br>💡 <b>대답 짝꿍 정리</b> 🔁<span class='ex'>Are you ~? → Yes, I <b>am</b>. / No, I<b>'m not</b>.<br>Is he ~? → Yes, he <b>is</b>. / No, he <b>isn't</b>.<br>Was she ~? → Yes, she <b>was</b>. / No, she <b>wasn't</b>.<br>Were they ~? → Yes, they <b>were</b>. / No, they <b>weren't</b>.</span>"},
+{"src":T3 + " · 긍정 대답 줄임말","q":"대화의 ( ) 안에 알맞은 말을 고르세요.<br><b>A: Is your book on the desk?<br>B: Yes, ( ).</b><br><span style='font-size:0.9em;color:#789'>(A: 네 책이 책상 위에 있니? B: 응, 있어.)</span>","choices":["it is","it's","is it","it isn't"],"answer":"it is","exp":"정답은 <b>it is</b>! 📕<br>· your book은 물건이니까 <b>it</b>으로 받아요.<br>· 그리고 아주 중요한 규칙! <b>Yes로 답할 때는 주어와 be동사를 줄여 쓰지 않아요</b> → <b>it is</b> ✅<br>· <s>it's</s> ✗ — 뜻은 맞지만 <b>긍정 대답에서는 줄임말을 쓰지 않는</b> 것이 규칙이에요. 시험에서 자주 나오는 함정!<br>· <s>is it</s> ✗ — 순서가 거꾸로예요. 이건 물어보는 모양이에요.<br>· <s>it isn't</s> ✗ — Yes라고 해 놓고 아니라고 하면 앞뒤가 맞지 않아요.<br>💡 교재 Tip에도 나온 규칙이에요 ✨<span class='ex'>Are you sleepy? – Yes, I <b>am</b>. ○<br>Are you sleepy? – <s>Yes, I'm.</s> ✗<br>(하지만 No일 때는 줄여도 돼요: No, I'<b>m not</b>. ○)</span>"},
+{"src":T3 + " · 의문문으로 바꾸기","q":"다음 문장을 의문문으로 바르게 바꾼 것은?<br><b>You are a member of a science club.</b><br><span style='font-size:0.9em;color:#789'>(너는 과학 동아리 회원이다.)</span>","choices":["Are you a member of a science club?","You are a member of a science club?","Are you a member of science club?","Do you a member of a science club?"],"answer":"Are you a member of a science club?","exp":"정답은 <b>Are you a member of a science club?</b> 🔬<br>· 의문문은 <b>be동사를 주어 앞으로</b> 보내고 물음표를 붙이면 돼요. You <b>are</b> ~ → <b>Are</b> you ~? ✅<br>· <s>You are a member ~?</s> ✗ — 물음표만 붙였을 뿐, 순서를 바꾸지 않았어요.<br>· <s>Are you a member of science club?</s> ✗ — 순서는 맞지만 <b>a</b>가 빠졌어요! 원래 문장에 있던 <b>a science club</b>의 a를 그대로 살려야 해요.<br>· <s>Do you a member ~?</s> ✗ — be동사 문장에는 Do를 쓰지 않아요.<br>⚠️ 문장을 바꿔 쓸 때는 <b>원래 문장에 있던 낱말을 하나도 빠뜨리지 않기</b>! a 하나가 빠져도 감점이에요. 다 쓰고 나서 원래 문장과 <b>나란히 비교</b>하는 습관을 들여요 👀<br>💡 바꿔 쓰기 3단계 ✍️<span class='ex'><b>①</b> be동사를 맨 앞으로 옮긴다<br><b>②</b> 나머지는 순서 그대로 쓴다<br><b>③</b> 물음표(?)를 찍고, 빠진 낱말이 없는지 확인한다</span>"}
+];
+
+var SECTIONS = [
+  { name: "1영역 · be동사가 있는 문장",   start: 0,  end: 8  },
+  { name: "2영역 · be동사가 있는 부정문", start: 8,  end: 14 },
+  { name: "3영역 · be동사가 있는 의문문", start: 14, end: 20 }
+];
+var NSEC = SECTIONS.length;
+function secIndex(i) {
+  for (var s = 0; s < NSEC; s++) { if (i < SECTIONS[s].end) return s; }
+  return NSEC - 1;
+}
+
+/* ══════ 정답 위치 균등 분산 셔플 (영역별로 따로 분산) ══════ */
+function shuffleArr(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function balancedAssign(n, k) {
+  var pool = [];
+  var base = Math.floor(n / k);
+  for (var p = 0; p < k; p++) { for (var c = 0; c < base; c++) pool.push(p); }
+  var remainder = n - pool.length;
+  var extra = shuffleArr([0, 1, 2, 3]).slice(0, remainder);
+  extra.forEach(function (p) { pool.push(p); });
+  var out = shuffleArr(pool);
+  for (var g = 0; g < 40; g++) {
+    var bad = false;
+    for (var i2 = 2; i2 < out.length; i2++) {
+      if (out[i2] === out[i2 - 1] && out[i2] === out[i2 - 2]) { bad = true; break; }
+    }
+    if (!bad) break;
+    out = shuffleArr(pool);
+  }
+  return out;
+}
+(function prepareShuffledChoices() {
+  SECTIONS.forEach(function (sec) {
+    var idxs = [];
+    for (var idx = sec.start; idx < sec.end; idx++) idxs.push(idx);
+    var targets = balancedAssign(idxs.length, 4);
+    idxs.forEach(function (idx, mi) {
+      var q = ALL[idx];
+      var sh = shuffleArr(q.choices);
+      var cur = sh.indexOf(q.answer);
+      var tg = targets[mi];
+      var tmp = sh[tg]; sh[tg] = sh[cur]; sh[cur] = tmp;
+      q.shuffled = sh;
+    });
+  });
+})();
+
+/* ══════ 진행 상태 ══════ */
+var studentName = "";
+var current = 0;
+var answersLog = new Array(ALL.length).fill(null);
+var elapsed = new Array(NSEC).fill(0);
+var sent = new Array(NSEC).fill(false);
+var lastTick = 0;
+var curSec = 0;
+
+/* ══════ 진행 자동 저장 ══════ */
+var SAVE_KEY = "concept-whr-0828";
+function saveState() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      v: 1, name: studentName, current: current, log: answersLog, elapsed: elapsed, sent: sent,
+      choices: ALL.map(function (q) { return q.shuffled || null; })
+    }));
+  } catch (e) {}
+}
+function loadState() {
+  try {
+    var s = JSON.parse(localStorage.getItem(SAVE_KEY));
+    return (s && s.v === 1 && s.name && s.log) ? s : null;
+  } catch (e) { return null; }
+}
+function clearState() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+
+function show(id) {
+  ["start-card", "resume-card", "quiz-card", "sec-result-card"].forEach(function (c) {
+    document.getElementById(c).classList.toggle("hidden", c !== id);
+  });
+  if (id === "start-card") refreshSectionButtons();
+  window.scrollTo(0, 0);
+}
+
+/* ══════ 영역 진행 상황 ══════ */
+function secAnswered(si) {
+  var s = SECTIONS[si], n = 0;
+  for (var i = s.start; i < s.end; i++) { if (answersLog[i]) n++; }
+  return n;
+}
+function secDone(si) { return secAnswered(si) === (SECTIONS[si].end - SECTIONS[si].start); }
+function refreshSectionButtons() {
+  var doneList = [];
+  for (var si = 0; si < NSEC; si++) {
+    var btn = document.getElementById("start-s" + (si + 1));
+    if (!btn) continue;
+    var done = secDone(si);
+    btn.classList.toggle("done", done);
+    if (done) doneList.push(si + 1);
+  }
+  var note = document.getElementById("sec-done-note");
+  if (note) {
+    note.textContent = doneList.length
+      ? "✓ " + doneList.join("영역, ") + "영역은 이미 다 풀었어요 (다시 눌러 복습할 수 있어요)"
+      : "";
+  }
+}
+function firstUnanswered(si) {
+  var s = SECTIONS[si];
+  for (var i = s.start; i < s.end; i++) { if (!answersLog[i]) return i; }
+  return s.start;
+}
+
+/* ══════ 시작 (영역 선택) / 이어하기 ══════ */
+var nameInput = document.getElementById("name-input");
+var secBtns = [].slice.call(document.querySelectorAll(".sec-start"));
+function syncNameGate() {
+  var ok = nameInput.value.trim().length > 0;
+  secBtns.forEach(function (b) { b.disabled = !ok; });
+}
+nameInput.addEventListener("input", syncNameGate);
+nameInput.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" && nameInput.value.trim()) secBtns[0].click();
+});
+function startSection(si) {
+  var typed = nameInput.value.trim();
+  if (!typed) { nameInput.focus(); return; }
+  studentName = typed;
+  var s = SECTIONS[si];
+  var total = s.end - s.start;
+  var answered = secAnswered(si);
+  var from = s.start;
+  if (answered === 0 || answered === total) {
+    for (var i = s.start; i < s.end; i++) answersLog[i] = null;
+    elapsed[si] = 0;
+  } else {
+    from = firstUnanswered(si);
+  }
+  sent[si] = false;
+  curSec = si;
+  current = from;
+  lastTick = Date.now();
+  saveState();
+  show("quiz-card");
+  showQuestion();
+}
+secBtns.forEach(function (b) {
+  b.addEventListener("click", function () { startSection(parseInt(b.getAttribute("data-sec"), 10)); });
+});
+
+var savedState = loadState();
+function applySaved(s) {
+  studentName = s.name;
+  current = s.current;
+  answersLog = (s.log || []).slice(0, ALL.length);
+  while (answersLog.length < ALL.length) answersLog.push(null);
+  elapsed = s.elapsed || new Array(NSEC).fill(0);
+  while (elapsed.length < NSEC) elapsed.push(0);
+  sent = s.sent || new Array(NSEC).fill(false);
+  while (sent.length < NSEC) sent.push(false);
+  if (s.choices) {
+    ALL.forEach(function (q, i) { if (s.choices[i]) q.shuffled = s.choices[i]; });
+  }
+}
+if (savedState && savedState.log && savedState.log.some(function (l) { return !!l; })) {
+  var doneCnt = savedState.log.filter(function (l) { return !!l; }).length;
+  document.getElementById("resume-info").textContent =
+    savedState.name + " · " + doneCnt + "문제까지 푼 기록이 있어요. 이어서 풀까요?";
+  show("resume-card");
+} else {
+  syncNameGate();
+}
+document.getElementById("resume-btn").addEventListener("click", function () {
+  applySaved(savedState);
+  nameInput.value = studentName;
+  syncNameGate();
+  lastTick = Date.now();
+  var si = secIndex(Math.min(current, ALL.length - 1));
+  curSec = si;
+  var prevSec = current > 0 ? secIndex(current - 1) : -1;
+  if (prevSec >= 0 && current === SECTIONS[prevSec].end && secDone(prevSec)) {
+    showSectionResult(prevSec);
+  } else {
+    show("quiz-card");
+    showQuestion();
+  }
+});
+document.getElementById("restart-btn").addEventListener("click", function () {
+  clearState();
+  answersLog = new Array(ALL.length).fill(null);
+  elapsed = new Array(NSEC).fill(0);
+  sent = new Array(NSEC).fill(false);
+  current = 0;
+  nameInput.value = "";
+  syncNameGate();
+  show("start-card");
+});
+document.getElementById("pick-sec-btn").addEventListener("click", function () {
+  nameInput.value = studentName;
+  syncNameGate();
+  show("start-card");
+});
+
+/* ══════ 문제 표시 ══════ */
+var CIRCLED = ["①", "②", "③", "④"];
+function showQuestion() {
+  var q = ALL[current];
+  var si = secIndex(current);
+  curSec = si;
+  var sec = SECTIONS[si];
+  document.getElementById("prog-num").textContent =
+    sec.name.split(" · ")[0] + "  ·  " + (current - sec.start + 1) + " / " + (sec.end - sec.start);
+  document.getElementById("prog-pct").textContent =
+    Math.round((current - sec.start) / (sec.end - sec.start) * 100) + "%";
+  document.getElementById("bar-fill").style.width = ((current - sec.start) / (sec.end - sec.start) * 100) + "%";
+  document.getElementById("srctag").textContent = q.src;
+  document.getElementById("qtext").innerHTML = "Q" + (current + 1) + ". " + q.q;
+  var box = document.getElementById("choices");
+  box.innerHTML = "";
+  q.shuffled.forEach(function (c, i) {
+    var b = document.createElement("button");
+    b.className = "choice";
+    b.innerHTML = '<span class="num">' + CIRCLED[i] + "</span>" + c;
+    b.addEventListener("click", function () { pick(c); });
+    box.appendChild(b);
+  });
+  lastTick = Date.now();
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener("keydown", function (e) {
+  if (document.getElementById("quiz-card").classList.contains("hidden")) return;
+  var q = ALL[current];
+  if (!q || !q.shuffled) return;
+  var n = parseInt(e.key, 10);
+  if (n >= 1 && n <= q.shuffled.length) pick(q.shuffled[n - 1]);
+});
+
+var locked = false;
+function pick(choice) {
+  if (locked) return; locked = true;
+  var q = ALL[current];
+  var si = secIndex(current);
+  var ok = (choice === q.answer);
+  answersLog[current] = { no: current + 1, ok: ok, chosen: choice, answer: q.answer };
+  elapsed[si] += Math.min(120, Math.round((Date.now() - lastTick) / 1000));
+  current++;
+  saveState();
+  setTimeout(function () {
+    locked = false;
+    if (current === SECTIONS[si].end) showSectionResult(si);
+    else showQuestion();
+  }, 250);
+}
+
+/* ══════ 영역 결과 ══════ */
+function secStats(si) {
+  var sec = SECTIONS[si];
+  var slice = answersLog.slice(sec.start, sec.end).filter(function (l) { return !!l; });
+  var score = slice.filter(function (l) { return l.ok; }).length;
+  var wrong = slice.filter(function (l) { return !l.ok; }).map(function (l) { return l.no; });
+  return { slice: slice, score: score, total: sec.end - sec.start, wrong: wrong };
+}
+function sectionMsg(si) {
+  var st = secStats(si);
+  return "[영핏 be동사 개념 확인 " + (si + 1) + "/" + NSEC + " 결과]\n학생: " + studentName +
+         "\n영역: " + SECTIONS[si].name +
+         "\n점수: " + st.score + "/" + st.total +
+         "\n풀이 시간: " + Math.max(1, Math.round(elapsed[si] / 60)) + "분" +
+         "\n틀린 문항: " + (st.wrong.length ? st.wrong.join(", ") : "없음 👏") +
+         "\n- 영핏 지나티처";
+}
+function totalMsg() {
+  var parts = SECTIONS.map(function (s, si) {
+    var st = secStats(si);
+    return (si + 1) + "영역 " + st.score + "/" + st.total;
+  });
+  var all = answersLog.filter(function (l) { return !!l; });
+  var totalScore = all.filter(function (l) { return l.ok; }).length;
+  var allWrong = all.filter(function (l) { return !l.ok; }).map(function (l) { return l.no; });
+  return "[영핏 be동사 개념 확인 최종 결과]\n학생: " + studentName +
+         "\n퀴즈: 위화랑 be동사 개념 확인 (20문항)" +
+         "\n" + parts.join(" / ") +
+         "\n총점: " + totalScore + "/" + ALL.length +
+         "\n틀린 문항: " + (allWrong.length ? allWrong.join(", ") : "없음 👏") +
+         "\n- 영핏 지나티처";
+}
+function copyText(btn, text, doneLabel) {
+  navigator.clipboard.writeText(text).then(function () {
+    btn.textContent = doneLabel;
+  }).catch(function () {
+    prompt("아래 내용을 길게 눌러 복사하세요", text);
+  });
+}
+
+function showSectionResult(si) {
+  var st = secStats(si);
+  var allDone = true;
+  for (var k = 0; k < NSEC; k++) { if (!secDone(k)) allDone = false; }
+  document.getElementById("sec-result-title").textContent =
+    allDone ? "모든 영역 완료! 정말 수고했어요 🎉" : (si + 1) + "영역 완료! 잘했어요 👏";
+  document.getElementById("sec-score").textContent = st.score + " / " + st.total;
+  document.getElementById("sec-wrong").textContent =
+    st.wrong.length ? "틀린 문항: " + st.wrong.join(", ") : "이 영역 전부 정답! 최고예요! 🏆";
+
+  var copyBtn = document.getElementById("sec-copy-btn");
+  copyBtn.textContent = (si + 1) + "영역 결과 복사 (카톡용)";
+  copyBtn.onclick = function () { copyText(copyBtn, sectionMsg(si), "복사 완료! 카톡에 붙여넣기 하세요 ✓"); };
+
+  var nextBtn = document.getElementById("next-sec-btn");
+  var nextUndone = -1;
+  for (var j = 0; j < NSEC; j++) { if (!secDone(j)) { nextUndone = j; break; } }
+  if (nextUndone >= 0) {
+    nextBtn.classList.remove("hidden");
+    nextBtn.textContent = "쉬었다가 " + (nextUndone + 1) + "영역 풀러 가기 →";
+    nextBtn.onclick = function () { startSection(nextUndone); };
+  } else {
+    nextBtn.classList.add("hidden");
+  }
+
+  var totalBlock = document.getElementById("total-block");
+  if (allDone) {
+    var all = answersLog.filter(function (l) { return !!l; });
+    var totalScore = all.filter(function (l) { return l.ok; }).length;
+    totalBlock.classList.remove("hidden");
+    document.getElementById("total-score").textContent = totalScore + " / " + ALL.length;
+    document.getElementById("total-detail").textContent =
+      SECTIONS.map(function (s, idx) { var t = secStats(idx); return (idx + 1) + "영역 " + t.score + "/" + t.total; }).join("  ·  ");
+    var totalBtn = document.getElementById("total-copy-btn");
+    totalBtn.onclick = function () { copyText(totalBtn, totalMsg(), "복사 완료! 카톡에 붙여넣기 하세요 ✓"); };
+  } else {
+    totalBlock.classList.add("hidden");
+  }
+
+  var expBox = document.getElementById("sec-explanations");
+  expBox.innerHTML = "";
+  st.slice.forEach(function (log) {
+    var q = ALL[log.no - 1];
+    var d = document.createElement("div");
+    d.className = "exp" + (log.ok ? "" : " wrong");
+    var ansLine = log.ok ? "" : '<span class="ans-line">내가 고른 답: ' + String(log.chosen).replace(/</g, "&lt;") + " → 정답: " + String(q.answer).replace(/</g, "&lt;") + "</span>";
+    d.innerHTML = '<div class="exp-head"><b>Q' + log.no + " " +
+      (log.ok ? "정답! ✓" : "오답 - 다시 보기") + "</b></div>" + ansLine + q.exp;
+    expBox.appendChild(d);
+  });
+
+  if (!sent[si]) {
+    sent[si] = true;
+    saveState();
+    engfitSubmit({
+      quizId: "concept-whr-0828-p" + (si + 1),
+      quizTitle: "위화랑 be동사 개념 확인 " + (si + 1) + "영역",
+      student: studentName,
+      score: st.score,
+      total: st.total,
+      wrong: st.wrong,
+      durationSec: elapsed[si],
+      detail: st.slice
+    });
+  }
+  show("sec-result-card");
+}
+</script>
+</body>
+</html>
